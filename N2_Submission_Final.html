@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en-US" class="h-full bg-[#f5f6f7]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Performance Review - Lark Base Interactive Trainer (N+2 Function Head Approval)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f5f6f7; color: #1f2329; }
+        
+        .lark-bg-dark { background-color: #1f2329; }
+        .lark-bg-sidebar { background-color: #2b303b; }
+        .lark-blue { color: #3370ff; }
+        .lark-btn-primary { background-color: #3370ff; color: #ffffff; }
+        .lark-btn-primary:hover { background-color: #2b65e2; }
+        
+        .lark-card {
+            background-color: #ffffff;
+            border: 1px solid #dee0e3;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(31, 35, 41, 0.08);
+        }
+
+        .lark-field-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #646a73;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 4px;
+        }
+
+        .lark-readonly-box {
+            background-color: #f5f6f7;
+            border: 1px solid #dee0e3;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #1f2329;
+        }
+
+        .red-group-box {
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 12px 14px;
+            background-color: #fafbfc;
+            transition: all 0.3s ease;
+        }
+
+        .hl-self-eval {
+            background-color: rgba(254, 240, 138, 0.85);
+            color: #713f12;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
+        .hl-n1-eval {
+            background-color: rgba(187, 247, 208, 0.85);
+            color: #14532d;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
+        .number-prefix { color: #3370ff; font-weight: 700; margin-right: 2px; }
+
+        .locked-section { opacity: 0.35; pointer-events: none; transition: all 0.5s ease; }
+        .unlocked-section { opacity: 1; pointer-events: auto; transition: all 0.5s ease; }
+
+        .ppt-guide-card {
+            border: 1.5px dashed #ca8a04;
+            background-color: #fefce8;
+            border-radius: 8px;
+            padding: 16px;
+            display: none;
+            animation: fadeIn 0.4s forwards ease-out;
+            box-shadow: 0 4px 12px rgba(234, 179, 8, 0.15);
+        }
+        .ppt-guide-card.active-guide {
+            display: block !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes clickPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+        .click-hand-icon {
+            animation: clickPulse 1.2s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes redBoxGlow {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8); border-color: #ef4444; }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); border-color: #ef4444; }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); border-color: #ef4444; }
+        }
+        .highlight-red-box {
+            animation: redBoxGlow 1.8s infinite;
+            border: 2px solid #ef4444 !important;
+            background-color: #fff1f2 !important;
+        }
+
+        /* ===== Bottom Subtitle Bar (Unified Trilingual + Voice-Driven Sync + Step Back/FW) ===== */
+        .subtitle-bar-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            width: 92%;
+            max-width: 860px;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 12px;
+            padding: 12px 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            color: #f8fafc;
+            transition: all 0.3s ease;
+        }
+        .subtitle-bar-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, 16px);
+        }
+        @keyframes soundWave {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .sound-bar {
+            width: 3px;
+            background-color: #38bdf8;
+            border-radius: 2px;
+            animation: soundWave 0.7s infinite ease-in-out;
+        }
+        .sound-bar:nth-child(2) { animation-delay: 0.15s; }
+        .sound-bar:nth-child(3) { animation-delay: 0.3s; }
+        .sound-paused .sound-bar { animation: none; height: 4px; background-color: #64748b; }
+
+        .click-pressed {
+            transform: scale(0.97) !important;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.45) !important;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        .click-badge-flash {
+            position: fixed;
+            z-index: 70;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+            pointer-events: none;
+            animation: clickPop 0.55s ease-out forwards;
+        }
+        @keyframes clickPop {
+            0% { opacity: 0; transform: translate(-50%, -20%) scale(0.8); }
+            25% { opacity: 1; transform: translate(-50%, -70%) scale(1.08); }
+            100% { opacity: 0; transform: translate(-50%, -115%) scale(0.95); }
+        }
+
+        /* ===== Floating Global Red Dot + CLICK Cue ===== */
+        #floatingRedDot {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            transform: translate(-100%, -50%);
+            transition: top 0.25s ease, left 0.25s ease;
+        }
+        #floatingRedDot .click-pill {
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            padding: 2px 6px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.55);
+            white-space: nowrap;
+        }
+        #floatingRedDot .dot-circle {
+            width: 18px;
+            height: 18px;
+            background-color: #ef4444;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+            animation: floatPulseDot 1.3s infinite;
+        }
+        @keyframes floatPulseDot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .target-ring-highlight {
+            outline: 2.5px solid #ef4444 !important;
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
+        #larkModal { align-items: flex-start; padding-top: 20px; padding-bottom: 108px; overflow-y: auto; }
+        #larkModal > div { max-height: calc(100vh - 128px); display: flex; flex-direction: column; margin: auto; }
+        #modalBodyContent { overflow-y: auto; flex: 1; }
+        body.modal-open .subtitle-bar-container { opacity: 0.25; pointer-events: none; }
+        body.modal-open .subtitle-bar-container:hover { opacity: 0.96; pointer-events: auto; }
+        @media (max-height: 820px) {
+            #larkModal { padding-top: 10px; padding-bottom: 88px; }
+            #larkModal > div { max-height: calc(100vh - 98px); }
+            #modalHeader { padding: 10px 14px; }
+            #modalBodyContent { padding: 12px 14px; }
+            .subtitle-bar-container { bottom: 8px; padding: 8px 14px; }
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col antialiased min-h-screen relative pb-24">
+
+    <!-- Global Floating Red Pulsing Dot Guide -->
+    <div id="floatingRedDot">
+        <span class="click-pill" id="floatingClickLabel">CLICK</span>
+        <span class="dot-circle"></span>
+    </div>
+
+    <!-- Top Lark Base Header Simulation Bar -->
+    <header class="lark-bg-dark text-white sticky top-0 z-40 shadow-md">
+        <div class="px-4 py-2 flex flex-wrap items-center justify-between border-b border-slate-700/60 text-xs gap-2">
+            <div class="flex items-center space-x-3">
+                <div class="w-6 h-6 rounded bg-blue-600 flex items-center justify-center font-bold text-xs">
+                    <i class="fa-solid fa-table"></i>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-bold text-slate-100">Lark Base</span>
+                    <span class="text-slate-500">/</span>
+                    <span id="headerTitleText" class="text-slate-300">2026 Annual Performance Review (N+2 Review & Approve)</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Unified Trilingual Voice & Subtitle Controls -->
+                <div class="flex items-center bg-slate-800 border border-slate-700 rounded px-2 py-0.5 gap-1.5">
+                    <button id="voiceToggleBtn" onclick="toggleVoiceover()" title="Mute / Unmute Voiceover" class="text-emerald-400 hover:text-emerald-300 text-xs font-semibold flex items-center gap-1">
+                        <i id="voiceIcon" class="fa-solid fa-volume-high"></i>
+                        <span id="voiceStatusText">Voice On</span>
+                    </button>
+                    <span class="text-slate-600">|</span>
+                    <select id="voiceLangSelect" onchange="onVoiceLangChange()" class="bg-transparent text-[11px] text-slate-200 outline-none cursor-pointer font-semibold">
+                        <option value="en-US" selected class="bg-slate-800">English Voice</option>
+                        <option value="zh-HK" class="bg-slate-800">Cantonese (廣東話)</option>
+                        <option value="zh-TW" class="bg-slate-800">Mandarin (國語)</option>
+                    </select>
+                    <span class="text-slate-600">|</span>
+                    <select id="voiceSpeedSelect" onchange="onVoiceSpeedChange()" title="Voice Speed" class="bg-transparent text-[11px] text-amber-300 outline-none cursor-pointer font-bold">
+                        <option value="1" selected class="bg-slate-800">1X</option>
+                        <option value="1.5" class="bg-slate-800">1.5X</option>
+                    </select>
+                    <span class="text-slate-600">|</span>
+                    <button id="subtitleToggleBtn" onclick="toggleSubtitles()" title="Show / Hide Subtitles" class="text-sky-400 hover:text-sky-300 text-xs font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-closed-captioning"></i>
+                        <span id="subtitleStatusText">CC On</span>
+                    </button>
+                </div>
+
+                <button id="pauseResumeBtn" onclick="togglePauseAutoRun()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium px-2.5 py-1 rounded transition flex items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-pause text-[10px]"></i> <span id="pauseResumeText">Pause</span>
+                </button>
+                <button onclick="startAutoRunN2()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-3 py-1 rounded transition flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-play text-[10px]"></i> <span id="autoRunBtnText">Auto Run</span>
+                </button>
+                <button onclick="resetAllForms()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-medium px-2.5 py-1 rounded transition flex items-center gap-1">
+                    <i class="fa-solid fa-rotate-right"></i> <span id="resetBtnText">Reset</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-[#2b303b] px-4 py-1.5 flex items-center justify-between text-xs text-slate-300">
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-1 bg-slate-700/60 px-2 py-1 rounded text-white font-medium">
+                    <i class="fa-solid fa-list-check text-blue-400"></i>
+                    <span id="subHeaderViewText">All Subordinates View (N+2)</span>
+                </div>
+                <span class="hover:text-white cursor-pointer"><i class="fa-solid fa-filter mr-1"></i>Filter</span>
+                <span class="hover:text-white cursor-pointer"><i class="fa-solid fa-arrow-up-wide-short mr-1"></i>Sort</span>
+            </div>
+            <div class="flex items-center space-x-3 text-slate-400">
+                <span class="bg-purple-900/40 text-purple-300 px-2 py-0.5 rounded text-[11px] border border-purple-800">
+                    <i class="fa-solid fa-crown mr-1"></i><span id="subHeaderModeBadge">Line Manager / Function Head (N+2) Mode</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace (Left 35% : Right 65%) -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Lark Helper Training Guide -->
+        <div class="lg:col-span-5 space-y-6 sticky top-20 h-fit">
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 flex items-center gap-2">
+                <i class="fa-solid fa-lightbulb text-amber-600 text-sm"></i>
+                <span id="guideBannerTitle" class="font-semibold">Interactive Training Guide (N+2 Function Head Mode)</span>
+            </div>
+
+            <div id="guideCardStep1" class="ppt-guide-card active-guide space-y-3">
+                <h3 class="font-bold text-slate-900 text-xs flex items-center gap-2 border-b pb-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">1</span>
+                    <span id="g1Title">1. Find the 2026 Annual Performance Review – N+2 email</span>
+                </h3>
+                <div class="bg-white p-3.5 rounded border border-slate-200 shadow-sm text-xs space-y-2 relative">
+                    <div id="g1EmailSubject" class="font-bold text-slate-900">Performance Review Approval: N+2</div>
+                    <p id="g1EmailGreeting" class="text-[11px] text-slate-700">Hi <strong>@Your Name</strong>,</p>
+                    <p id="g1EmailBody" class="text-[11px] text-slate-700 leading-relaxed">
+                        Your team member, Your Team Member's Name's performance review has been confirmed by their N+1 and is now pending your evaluation and approval.
+                    </p>
+                    <div class="text-[11px] text-slate-700 pt-1">
+                        <p id="g1EmailActionIntro" class="font-semibold mb-1">Please take a moment to review and confirm in the system:</p>
+                        <p id="g1EmailClickPrompt" class="mb-1">Click the link:</p>
+                        <a id="targetLinkInEmail" href="javascript:void(0)" onclick="setActiveGuide('Step2')" class="text-blue-600 font-bold underline break-all inline-flex items-center gap-1">
+                            https://toysrusasia.sg.larksuite.com/share/base/query/shrlgN2FluidApproval9x8y7z <span class="click-hand-icon">👉</span>
+                        </a>
+                        <ul class="list-disc list-inside space-y-1 text-slate-700 pt-2 pl-1">
+                            <li id="g1Bullet1">Search your name in the list</li>
+                            <li id="g1Bullet2">Open the member's form, review and evaluate</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="guideCardStep2" class="ppt-guide-card space-y-3">
+                <h3 class="font-bold text-slate-900 text-xs flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">2</span>
+                    <span id="g2Title">2. Click into the link to access Performance Review – N+2 on LARK</span>
+                </h3>
+                <ul class="text-xs text-slate-800 space-y-1.5 pl-2 list-disc list-inside font-medium">
+                    <li id="g2Bullet1">Search and select your name (N+2) in the field.</li>
+                    <li id="g2Bullet2">Once click the search, click on the box to open the form.</li>
+                </ul>
+                <div class="bg-white p-3 rounded border border-slate-200 shadow-sm space-y-2 relative text-xs">
+                    <div class="p-2 border rounded bg-slate-50 flex items-center justify-between">
+                        <span id="g2SearchBoxText" class="text-slate-800 font-bold">Search your name (N+2): Your Name</span>
+                        <span class="click-hand-icon">👆</span>
+                    </div>
+                    <div class="p-2 bg-blue-50 border border-blue-200 rounded text-[11px] text-blue-700 flex justify-between items-center">
+                        <span id="g2OpenBoxText">Click to open form: Your Team Member's Name</span>
+                        <span class="click-hand-icon">👆</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="guideCardStep3" class="ppt-guide-card space-y-3">
+                <h3 class="font-bold text-slate-900 text-xs flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">3</span>
+                    <span id="g3Title">3. Review on both employee's and N+1 2026 Business Objectives & R Competencies</span>
+                </h3>
+                <ul class="text-xs text-slate-800 space-y-1.5 pl-2 list-disc list-inside font-medium">
+                    <li id="g3Bullet1">At the N+2 level, you can view (cannot edit/adjust) ratings and comments provided by both <span class="hl-self-eval">Self-Evaluation</span> and <span class="hl-n1-eval">N+1</span>.</li>
+                    <li id="g3Bullet2"><strong>Role Alert:</strong> <span class="text-blue-700 font-bold">R1-4</span> for General Staff vs <span class="text-purple-700 font-bold">R1-7</span> for People Leaders. Switch view below to inspect all competencies!</li>
+                </ul>
+                <div class="bg-amber-100/90 border border-amber-400 p-2.5 rounded flex items-start space-x-2 text-xs text-amber-900 shadow-sm">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5"></i>
+                    <div id="g3WarnText" class="leading-relaxed font-medium">
+                        Note that N+1's Rating will be taken as final while Self Evaluation Rating is for reference only. No Action for Each Item but Only 1 Overall Accept / Reject.
+                    </div>
+                </div>
+            </div>
+
+            <div id="guideCardStep4" class="ppt-guide-card space-y-3">
+                <h3 class="font-bold text-slate-900 text-xs flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">4</span>
+                    <span id="g4Title">4. Approve / Reject the final rating and submit</span>
+                </h3>
+                <div class="text-xs text-slate-800 space-y-2 leading-relaxed font-medium">
+                    <p id="g4IntroText">The Overall Rating of Self-Evaluation and your line manager (N+1) ones will be displayed.</p>
+                    <p id="g4ApproveText"><strong>- [Approve]:</strong> Tick the 'N+2: Approval' box. (Submitted for Final Approval.)</p>
+                    <p id="g4RejectText"><strong>- [Reject]:</strong> Tick the 'N+2: Reject' box. (Returned to N+1 to resubmit the final rating after discussion.)</p>
+                    <p id="g4FooterText" class="pt-1 text-slate-700">Click “Save” to process.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Single-Column Vertical Lark Base Surface -->
+        <div class="lg:col-span-7 space-y-5">
+
+            <!-- Lark Query Search Card (Step 1 & 2) -->
+            <div class="lark-card p-5 bg-white">
+                <div class="flex items-center justify-between border-b pb-3 mb-4">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-magnifying-glass text-blue-600"></i>
+                        <h2 id="searchCardTitle" class="text-base font-bold text-slate-900">Performance Review Approval: N+2</h2>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="lark-field-label">
+                        <i class="fa-solid fa-user-tag text-slate-400"></i>
+                        <span id="searchFieldLabel">Search your name (N+2)</span>
+                    </div>
+                    
+                    <div class="relative">
+                        <div id="targetManagerInput" class="flex items-center border border-slate-300 rounded bg-white px-3 py-2 text-xs cursor-pointer hover:border-blue-500">
+                            <input type="text" id="managerSearch" 
+                                placeholder="Search for members (e.g. Your Name)" 
+                                onclick="toggleManagerDropdown(true)"
+                                readonly
+                                class="w-full bg-transparent outline-none text-slate-800 cursor-pointer">
+                            <i class="fa-solid fa-chevron-down text-slate-400 text-xs"></i>
+                        </div>
+
+                        <div id="managerDropdown" class="hidden absolute top-full left-0 right-0 mt-1 bg-white border border-slate-200 rounded-md shadow-lg z-20 overflow-hidden">
+                            <div id="dropdownHeaderText" class="p-2 text-[11px] text-slate-400 bg-slate-50 border-b">Search for members</div>
+                            <div id="targetManagerItem" onclick="selectManager('Your Name', 'MSC Division / Function Head')" class="p-3 hover:bg-blue-50 cursor-pointer flex items-center justify-between border-b border-slate-100">
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-7 h-7 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">YN</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-slate-800">Your Name</div>
+                                        <div id="managerDeptSub" class="text-[11px] text-slate-500">MSC Division / Function Head (N+2)</div>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-check text-blue-600 text-xs hidden" id="dkCheckIcon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="targetSearchBtn" onclick="confirmSearchManager()" class="w-full lark-btn-primary font-medium py-2 px-4 rounded text-xs transition flex items-center justify-center space-x-1.5 shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span id="searchBtnText">Search</span>
+                    </button>
+
+                    <div id="subordinateResultCard" class="hidden mt-4 pt-3 border-t space-y-2">
+                        <div id="resultFoundText" class="text-xs text-slate-500 mb-2 font-medium">1 result found under Your Name:</div>
+                        <div id="targetOpenFormCard" onclick="unlockFormSubmission('Your Team Member\'s Name')" class="p-3 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-md cursor-pointer transition flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-7 h-7 rounded-full bg-pink-500 text-white font-bold text-xs flex items-center justify-center">TM</span>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-800">Your Team Member's Name <span id="subDeptLabel" class="text-[10px] font-normal text-slate-500">(MSC Human Resources)</span></div>
+                                    <div id="subObjPreview" class="text-[11px] text-slate-500">Business Objective 1: Launch the Operations Display Guidelines...</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span id="openFormCardText" class="text-xs text-blue-600 font-semibold">Open form</span>
+                                <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unlocked Lark Base Record Form -->
+            <div id="formContentContainer" class="locked-section space-y-5">
+
+                <!-- Step 3: Business Objectives & R Competencies -->
+                <section id="sectionStep3" class="lark-card p-6 space-y-5 bg-white relative">
+                    <div class="flex items-center justify-between border-b pb-3">
+                        <div class="flex items-center space-x-2">
+                            <span id="step3Badge" class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Step 3</span>
+                            <h3 id="formStep3Title" class="text-sm font-bold text-slate-900">2026 Business Objectives & R Competencies</h3>
+                        </div>
+                        <span id="viewOnlyBadge" class="text-xs text-slate-400">N+2 View-Only Mode</span>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded p-3 flex items-start gap-2">
+                        <i class="fa-solid fa-circle-info text-blue-600 text-sm mt-0.5"></i>
+                        <div id="viewOnlyNoticeText" class="text-xs font-medium text-slate-800">
+                            At the N+2 level, all item fields are view-only. Review Self-Evaluation and N+1 ratings below.
+                        </div>
+                    </div>
+
+                    <!-- Business Objective 1 -->
+                    <div class="space-y-4 border-b pb-5">
+                        <div>
+                            <div class="lark-field-label">
+                                <span class="number-prefix">3 →</span>
+                                <span id="obj1Label">Business Objective 1</span>
+                            </div>
+                            <div id="obj1ValueText" class="lark-readonly-box font-medium">
+                                Launch the Operations Display Guidelines
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="lark-field-label">
+                                <span class="number-prefix">4 →</span>
+                                <span id="obj1GoalsLabel">Business Objective 1: Goals</span>
+                            </div>
+                            <div id="obj1GoalsText" class="lark-readonly-box text-slate-600 leading-relaxed">
+                                1. Work closely with Market HRs and Operations to meet the training needs<br>
+                                2. Design and deliver to the operations<br>
+                                3. Setup
+                            </div>
+                        </div>
+
+                        <!-- Red Rounded Box 1: Self-Evaluation (Fields 5 & 6) -->
+                        <div id="obj1SelfEvalGroup" class="red-group-box space-y-3">
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">5 →</span>
+                                    <span id="obj1SelfRatingLabel">Business Objective 1 - Rating -</span>
+                                    <span class="hl-self-eval self-eval-tag">Self-Evaluation</span>
+                                </div>
+                                <div class="lark-readonly-box">
+                                    <span class="inline-block bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded text-[11px]">Successful (S)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">6 →</span>
+                                    <span id="obj1SelfCommentLabel">Business Objective 1 - Comment -</span>
+                                    <span class="hl-self-eval self-eval-tag">Self-Evaluation</span>
+                                </div>
+                                <div class="lark-readonly-box text-slate-700">
+                                    Done
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Red Rounded Box 2: N+1 Evaluation (Fields 7 & 8) -->
+                        <div id="obj1N1EvalGroup" class="red-group-box space-y-3">
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">7 →</span>
+                                    <span id="obj1N1RatingLabel">Business Objective 1 - Rating -</span>
+                                    <span class="hl-n1-eval n1-eval-tag">N+1</span>
+                                </div>
+                                <div class="lark-readonly-box">
+                                    <span class="inline-block bg-purple-100 text-purple-800 font-semibold px-2 py-0.5 rounded text-[11px]">Developing (D)</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">8 →</span>
+                                    <span id="obj1N1CommentLabel">Business Objective 1 - Comment -</span>
+                                    <span class="hl-n1-eval n1-eval-tag">N+1</span>
+                                </div>
+                                <div class="lark-readonly-box text-slate-700">
+                                    Needs improvement
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="obj2to5Banner" class="p-3 bg-amber-50 border border-amber-300 rounded-md text-xs text-amber-900 font-medium flex items-center gap-2 transition-all duration-300">
+                            <i class="fa-solid fa-circle-info text-amber-600"></i>
+                            <span id="obj2to5BannerText">Business Objectives 2–5 follow the same <span class="hl-self-eval self-eval-tag">Self-Evaluation</span> &amp; <span class="hl-n1-eval n1-eval-tag">N+1</span> verification structure.</span>
+                        </div>
+                    </div>
+
+                    <!-- R Competencies Section -->
+                    <div class="space-y-4 pt-1">
+                        <div class="flex flex-wrap items-center justify-between border-b pb-2 gap-2">
+                            <div>
+                                <h4 id="compSectionTitle" class="text-xs font-bold text-slate-900">R Competencies Evaluation</h4>
+                                <p id="compSectionSub" class="text-[11px] text-slate-500">Showing all competencies with Self-Evaluation & N+1 comparisons</p>
+                            </div>
+                        </div>
+
+                        <div id="roleAlertBanner" class="p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-xs text-indigo-900 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-triangle-exclamation text-indigo-600"></i>
+                                <span id="roleAlertText"><strong>General Staff Mode:</strong> Displaying R1 to R4 competencies.</span>
+                            </div>
+                            <span id="autoValidatedBadge" class="text-[10px] bg-indigo-200 text-indigo-800 px-2 py-0.5 rounded font-bold">Auto-Validated</span>
+                        </div>
+
+                        <div id="rCompetenciesContainer" class="space-y-6"></div>
+                    </div>
+                </section>
+
+                <!-- Step 4: Overall Rating & Approval / Rejection -->
+                <section id="sectionStep4" class="lark-card p-6 space-y-5 bg-white relative">
+                    <div class="flex items-center justify-between border-b pb-3">
+                        <div class="flex items-center space-x-2">
+                            <span id="step4Badge" class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Step 4</span>
+                            <h3 id="formStep4Title" class="text-sm font-bold text-slate-900">Approve / Reject the Final Rating & Submit</h3>
+                        </div>
+                        <span id="overallDecisionBadge" class="text-xs text-slate-400">Overall Decision</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="red-group-box space-y-4">
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">67 →</span>
+                                    <span id="overallSelfLabel">Performance Evaluation - Overall Rating -</span>
+                                    <span class="hl-self-eval self-eval-tag">Self-Evaluation</span>
+                                </div>
+                                <div class="lark-readonly-box font-semibold text-slate-800">
+                                    Must Improve (MI)
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">68 →</span>
+                                    <span id="overallN1Label">Performance Evaluation - Overall Rating -</span>
+                                    <span class="hl-n1-eval n1-eval-tag">N+1</span>
+                                </div>
+                                <div class="lark-readonly-box font-semibold text-purple-900 bg-purple-50/70 border-purple-200" id="targetN1OverallRatingBox">
+                                    Developing (D)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 space-y-4">
+                            <div>
+                                <div class="lark-field-label text-slate-900 font-bold">
+                                    <span class="number-prefix">69 →</span>
+                                    <span id="approveFieldLabel">N+2: Approval - Performance Review</span>
+                                </div>
+                                <label id="targetApproveLabel" class="flex items-start space-x-3 p-3 bg-white hover:bg-emerald-50/50 border border-slate-200 rounded-md cursor-pointer transition">
+                                    <input type="checkbox" id="n2ApprovalCheckbox" onchange="onN2ApprovalChange()" class="mt-0.5 w-4 h-4 text-emerald-600 rounded border-slate-300 cursor-pointer">
+                                    <div id="approveBoxDesc" class="text-xs text-slate-800 leading-relaxed">
+                                        <span class="font-semibold text-emerald-700">Approve</span> — Submitted for Final Approval.
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div>
+                                <div class="lark-field-label text-slate-900 font-bold">
+                                    <span class="number-prefix">70 →</span>
+                                    <span id="rejectFieldLabel">N+2: Reject - Performance Review</span>
+                                </div>
+                                <label id="targetRejectLabel" class="flex items-start space-x-3 p-3 bg-white hover:bg-amber-50/50 border border-slate-200 rounded-md cursor-pointer transition">
+                                    <input type="checkbox" id="n2RejectCheckbox" onchange="onN2RejectChange()" class="mt-0.5 w-4 h-4 text-amber-600 rounded border-slate-300 cursor-pointer">
+                                    <div id="rejectBoxDesc" class="text-xs text-slate-800 leading-relaxed">
+                                        <span class="font-semibold text-amber-700">Reject</span> — Returned to N+1 to resubmit the final rating after discussion.
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end pt-3 border-t">
+                        <button id="targetSaveBtn" onclick="handleSaveAndSubmitN2()" class="lark-btn-primary px-6 py-2 rounded text-xs font-bold transition flex items-center space-x-1.5 shadow-sm cursor-pointer">
+                            <i class="fa-solid fa-check"></i>
+                            <span id="saveBtnText">Save</span>
+                        </button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal: N+2 Reject / Approval Notification -->
+    <div id="larkModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-lg shadow-xl max-w-xl w-full overflow-hidden border border-slate-200">
+            <div id="modalHeader" class="bg-slate-900 text-white p-4 flex items-center justify-between">
+                <span id="modalTitle" class="text-xs font-bold flex items-center gap-2"></span>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div id="modalBodyContent" class="p-5 text-xs text-slate-700 leading-relaxed space-y-4"></div>
+
+            <div class="bg-slate-50 px-5 py-3 border-t flex items-center justify-between">
+                <div id="modalStepIndicator" class="text-[11px] font-semibold text-slate-500">
+                    N+2 Review Action Notice
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button id="modalCloseBtn" onclick="closeModal()" class="bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-1.5 rounded">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Interactive Subtitle Bar (Unified Trilingual + Voice-Driven Sync + Step Back/FW) -->
+    <div id="subtitleBar" class="subtitle-bar-container">
+        <div class="flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 shrink-0">
+                <div id="soundWaveIndicator" class="sound-paused flex items-end gap-0.5 h-4 w-4 justify-center">
+                    <span class="sound-bar"></span>
+                    <span class="sound-bar"></span>
+                    <span class="sound-bar"></span>
+                </div>
+                <span id="subtitleStepBadge" class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                    Step 1 · Click
+                </span>
+                <span id="stepCounterBadge" class="text-[10px] text-slate-400 font-mono">
+                    1/14
+                </span>
+            </div>
+
+            <div class="flex-1 text-center px-1">
+                <div id="subtitleMainText" class="text-sm font-semibold text-white tracking-wide leading-snug">
+                    Step 1: Click the link in the 2026 Annual Performance Review N+2 email.
+                </div>
+                <div id="voiceSyncStatus" class="text-[10px] text-sky-400 font-medium mt-0.5">
+                    Use Back / FW for step-by-step or Auto Run
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="stepBackBtn" onclick="stepSubtitleBack()" title="Previous Step (Back)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 hover:text-white text-xs font-semibold transition border border-slate-600 flex items-center gap-1">
+                    <i class="fa-solid fa-backward-step text-[10px]"></i>
+                    <span id="backBtnText">Back</span>
+                </button>
+                <button onclick="replayCurrentSubtitle()" title="Replay Current Voiceover" class="w-7 h-7 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs transition border border-slate-600">
+                    <i class="fa-solid fa-volume-up"></i>
+                </button>
+                <button id="stepFwBtn" onclick="stepSubtitleForward()" title="Next Step (FW)" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 disabled:opacity-40 text-white text-xs font-semibold transition flex items-center gap-1 shadow-sm">
+                    <span id="fwBtnText">FW</span>
+                    <i class="fa-solid fa-forward-step text-[10px]"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const competenciesData = [
+            { id: 1, title: "1 - Breakthrough with innovation", selfRating: "Must Improve (MI)", selfComment: "Working on new display workflow", n1Rating: "Developing (D)", n1Comment: "Good initiative shown in Q3 rollout", startField: 39 },
+            { id: 2, title: "2 - Execute with excellence", selfRating: "Successful (S)", selfComment: "Met all frontline merchandising milestones", n1Rating: "Successful (S)", n1Comment: "Consistently high operational standards", startField: 43 },
+            { id: 3, title: "3 - Help each other to succeed", selfRating: "Successful (S)", selfComment: "Trained regional store peers", n1Rating: "Role Model (RM)", n1Comment: "Exceptional cross-market peer collaboration", startField: 47 },
+            { id: 4, title: "4 - Own the result", selfRating: "Must Improve (MI)", selfComment: "Timeline slipped on POP rollout", n1Rating: "Developing (D)", n1Comment: "Needs tighter milestone accountability", startField: 51 },
+            { id: 5, title: "5 - Lead with agility (People Leader)", selfRating: "Successful (S)", selfComment: "Adapted training modules rapidly", n1Rating: "Successful (S)", n1Comment: "Strong agility during market shifts", startField: 55 },
+            { id: 6, title: "6 - Develop talent & teams (People Leader)", selfRating: "Developing (D)", selfComment: "Conducted monthly coaching sessions", n1Rating: "Developing (D)", n1Comment: "Continue mentoring junior staff", startField: 59 },
+            { id: 7, title: "7 - Inspire and engage (People Leader)", selfRating: "Successful (S)", selfComment: "Rolled out team engagement challenges", n1Rating: "Successful (S)", n1Comment: "High team morale and participation", startField: 63 }
+        ];
+
+        const uiTranslations = {
+            'en-US': {
+                pageTitle: "2026 Performance Review - Lark Base Interactive Trainer (N+2 Function Head Approval)",
+                headerTitle: "2026 Annual Performance Review (N+2 Review & Approve)",
+                voiceOn: "Voice On", voiceMuted: "Muted", ccOn: "CC On", ccOff: "CC Off",
+                pause: "Pause", resume: "Resume", autoRunBtn: "Auto Run", reset: "Reset",
+                subHeaderView: "All Subordinates View (N+2)", subHeaderMode: "Line Manager / Function Head (N+2) Mode",
+                guideBanner: "Interactive Training Guide (N+2 Function Head Mode)",
+                g1Title: "1. Find the 2026 Annual Performance Review – N+2 email",
+                g1EmailSubject: "Performance Review Approval: N+2", g1EmailGreeting: "Hi <strong>@Your Name</strong>,",
+                g1EmailBody: "Your team member, Your Team Member's Name's performance review has been confirmed by their N+1 and is now pending your evaluation and approval.",
+                g1EmailActionIntro: "Please take a moment to review and confirm in the system:",
+                g1EmailClickPrompt: "Click the link:", g1B1: "Search your name in the list", g1B2: "Open the member's form, review and evaluate",
+                g2Title: "2. Click into the link to access Performance Review – N+2 on LARK",
+                g2B1: "Search and select your name (N+2) in the field.",
+                g2B2: "Once click the search, click on the box to open the form.",
+                g2SearchBox: "Search your name (N+2): Your Name", g2OpenBox: "Click to open form: Your Team Member's Name",
+                g3Title: "3. Review on both employee's and N+1 2026 Business Objectives & R Competencies",
+                g3B1: "At the N+2 level, you can view (cannot edit/adjust) ratings and comments provided by both <span class=\"hl-self-eval self-eval-tag\">Self-Evaluation</span> and <span class=\"hl-n1-eval n1-eval-tag\">N+1</span>.",
+                g3B2: "<strong>Role Alert:</strong> <span class=\"text-blue-700 font-bold\">R1-4</span> for General Staff vs <span class=\"text-purple-700 font-bold\">R1-7</span> for People Leaders.",
+                g3Warn: "Note that N+1's Rating will be taken as final while Self Evaluation Rating is for reference only. No Action for Each Item but Only 1 Overall Accept / Reject.",
+                g4Title: "4. Approve / Reject the final rating and submit",
+                g4Intro: "The Overall Rating of Self-Evaluation and your line manager (N+1) ones will be displayed.",
+                g4Approve: "<strong>- [Approve]:</strong> Tick the 'N+2: Approval' box. (Submitted for Final Approval.)",
+                g4Reject: "<strong>- [Reject]:</strong> Tick the 'N+2: Reject' box. (Returned to N+1 to resubmit the final rating after discussion.)",
+                g4Footer: "Click “Save” to process.",
+                searchCardTitle: "Performance Review Approval: N+2", searchFieldLabel: "Search your name (N+2)",
+                empPlaceholder: "Search for members (e.g. Your Name)", dropdownHeader: "Search for members",
+                managerDeptSub: "MSC Division / Function Head (N+2)", searchBtn: "Search",
+                resultFound: "1 result found under Your Name:", subDeptLabel: "(MSC Human Resources)",
+                subObjPreview: "Business Objective 1: Launch the Operations Display Guidelines...", openFormCard: "Open form",
+                step3Badge: "Step 3", formStep3Title: "2026 Business Objectives & R Competencies",
+                viewOnlyBadge: "N+2 View-Only Mode",
+                viewOnlyNotice: "At the N+2 level, all item fields are view-only. Review Self-Evaluation and N+1 ratings below.",
+                obj1Label: "Business Objective 1", obj1Value: "Launch the Operations Display Guidelines",
+                obj1GoalsLabel: "Business Objective 1: Goals",
+                obj1Goals: "1. Work closely with Market HRs and Operations to meet the training needs<br>2. Design and deliver to the operations<br>3. Setup",
+                obj1SelfRatingLabel: "Business Objective 1 - Rating -", obj1SelfCommentLabel: "Business Objective 1 - Comment -",
+                obj1N1RatingLabel: "Business Objective 1 - Rating -", obj1N1CommentLabel: "Business Objective 1 - Comment -",
+                selfEvalTag: "Self-Evaluation", n1EvalTag: "N+1",
+                obj2to5Banner: "Business Objectives 2–5 follow the same <span class=\"hl-self-eval self-eval-tag\">Self-Evaluation</span> &amp; <span class=\"hl-n1-eval n1-eval-tag\">N+1</span> verification structure.",
+                compSectionTitle: "R Competencies Evaluation", compSectionSub: "Showing all competencies with Self-Evaluation & N+1 comparisons",
+                roleAlertGeneral: "<strong>General Staff Mode:</strong> Displaying R1 to R4 competencies.",
+                roleAlertLeader: "<strong>People Leader Mode:</strong> Displaying all R1 to R7 competencies.",
+                autoValidated: "Auto-Validated", compPrefix: "R Competencies -", compRatingLabel: "Rating -", compCommentLabel: "Comment -",
+                step4Badge: "Step 4", formStep4Title: "Approve / Reject the Final Rating & Submit", overallDecisionBadge: "Overall Decision",
+                overallSelfLabel: "Performance Evaluation - Overall Rating -", overallN1Label: "Performance Evaluation - Overall Rating -",
+                approveFieldLabel: "N+2: Approval - Performance Review",
+                approveBoxDesc: "<span class=\"font-semibold text-emerald-700\">Approve</span> — Submitted for Final Approval.",
+                rejectFieldLabel: "N+2: Reject - Performance Review",
+                rejectBoxDesc: "<span class=\"font-semibold text-amber-700\">Reject</span> — Returned to N+1 to resubmit the final rating after discussion.",
+                saveBtn: "Save", backBtn: "Back", fwBtn: "FW",
+                idleStatus: "Use Back / FW for step-by-step or Auto Run", mutedStatus: "Muted — pacing by subtitle text...",
+                speakingStatus: "Speaking voiceover — waiting to advance...", voiceDoneStatus: "Voice finished — performing step...",
+                pausedStatus: "Paused — click Resume to continue", resumedStatus: "Resumed...",
+                demoDoneStatus: "Demo complete — use Back / FW or Auto Run",
+                alertUnchecked: "Please tick either 'N+2: Approval' or 'N+2: Reject' before saving.",
+                modalNoticeFooter: "N+2 Review Action Notice", modalCloseBtn: "Close",
+                dotLink: "CLICK LINK", dotField: "CLICK FIELD", dotSelect: "SELECT", dotSearch: "SEARCH", dotOpen: "OPEN FORM",
+                dotReviewSelf: "REVIEW SELF", dotReviewN1: "REVIEW N+1", dotObjRepeat: "OBJ 2-5", dotRoleAlert: "ROLE R1-4/7",
+                dotTickApprove: "TICK APPROVE", dotRejectReminder: "REJECT OPTION", dotSave: "SAVE",
+                flashClick: "Click!", flashLink: "Click Link", flashField: "Click Field", flashSelect: "Select",
+                flashSearch: "Search", flashOpen: "Open Form", flashApprove: "Approve", flashReject: "Reject", flashSave: "Save"
+            }
+        };
+
+        let currentRoleMode = 'general';
+        let autoRunSessionId = 0;
+        let lastDecisionMode = 'approve';
+        let voiceEnabled = true;
+        let subtitlesEnabled = true;
+        let currentSubtitleKey = 'Step1';
+        let currentStepIndex = 0;
+        let isPaused = false;
+        let activeRedDotTargetId = null;
+        let activeRedDotLabel = "CLICK";
+
+        function getSelectedLang() {
+            const langSelect = document.getElementById('voiceLangSelect');
+            return langSelect ? langSelect.value : 'en-US';
+        }
+
+        function getPlaybackRate() {
+            const speedSelect = document.getElementById('voiceSpeedSelect');
+            return speedSelect ? parseFloat(speedSelect.value) || 1.0 : 1.0;
+        }
+
+        function getCalibratedRate(lang, speed) {
+            const target = (lang || '').toLowerCase();
+            const sp = (speed != null) ? speed : getPlaybackRate();
+            if (sp === 1.5) {
+                if (target === 'zh-hk') return 1.28; // 調慢廣東話 1.5X，避免過快
+                if (target === 'zh-tw') return 1.68; // 加快國語 1.5X，補足引擎基準較慢
+                return 1.45;
+            } else {
+                if (target === 'zh-hk') return 0.94;
+                if (target === 'zh-tw') return 1.02;
+                return 0.96;
+            }
+        }
+
+        function formatSpeechText(rawText, lang) {
+            if (!rawText) return "";
+            const isZh = (lang || '').toLowerCase().indexOf('zh') === 0;
+            if (isZh) {
+                // 讀出「+」為「加」，避免只讀成「N 一 / N 二」
+                return rawText
+                    .replace(/N\s*\+\s*1/gi, 'N 加一')
+                    .replace(/N\s*\+\s*2/gi, 'N 加二');
+            }
+            return rawText
+                .replace(/N\s*\+\s*1/gi, 'N plus one')
+                .replace(/N\s*\+\s*2/gi, 'N plus two');
+        }
+
+        function pickPreferredVoice(lang) {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || !voices.length) return null;
+
+            const isCantoneseVoice = (v) => {
+                const l = (v.lang || '').toLowerCase();
+                const n = (v.name || '').toLowerCase();
+                return l === 'zh-hk' || l.startsWith('zh-hk') || l.includes('yue') ||
+                       n.includes('cantonese') || n.includes('hong kong') || n.includes('hongkong') ||
+                       n.includes('sinji') || n.includes('hiugaai') || n.includes('wanlung') || n.includes('廣東') || n.includes('粵');
+            };
+
+            const isMandarinVoice = (v) => {
+                const l = (v.lang || '').toLowerCase();
+                const n = (v.name || '').toLowerCase();
+                if (isCantoneseVoice(v)) return false;
+                return l === 'zh-tw' || l.startsWith('zh-tw') || l === 'zh-cn' || l.startsWith('zh-cn') ||
+                       l === 'cmn' || l.startsWith('cmn') ||
+                       n.includes('mandarin') || n.includes('taiwan') || n.includes('putonghua') ||
+                       n.includes('meijia') || n.includes('hsiaochen') || n.includes('tingting') || n.includes('國語') || n.includes('普通話');
+            };
+
+            if (lang === 'zh-HK') {
+                return voices.find(v => isCantoneseVoice(v) && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Sinji')))
+                    || voices.find(isCantoneseVoice)
+                    || null;
+            }
+            if (lang === 'zh-TW') {
+                return voices.find(v => isMandarinVoice(v) && (v.lang.toLowerCase().includes('tw') || v.name.includes('Meijia') || v.name.includes('HsiaoChen') || v.name.includes('Taiwan')))
+                    || voices.find(isMandarinVoice)
+                    || null;
+            }
+            return voices.find(v => v.lang.toLowerCase().startsWith('en') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha')))
+                || voices.find(v => v.lang.toLowerCase().startsWith('en'))
+                || null;
+        }
+
+        function t() {
+            return uiTranslations['en-US'];
+        }
+
+        function applyInterfaceLanguage() {
+            const lang = 'en-US';
+            const dict = uiTranslations['en-US'];
+
+            document.documentElement.lang = lang;
+            document.title = dict.pageTitle;
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+
+            setText('headerTitleText', dict.headerTitle);
+            setText('voiceStatusText', voiceEnabled ? dict.voiceOn : dict.voiceMuted);
+            setText('subtitleStatusText', subtitlesEnabled ? dict.ccOn : dict.ccOff);
+            setText('pauseResumeText', isPaused ? dict.resume : dict.pause);
+            setText('autoRunBtnText', dict.autoRunBtn);
+            setText('resetBtnText', dict.reset);
+            setText('subHeaderViewText', dict.subHeaderView);
+            setText('subHeaderModeBadge', dict.subHeaderMode);
+            setText('guideBannerTitle', dict.guideBanner);
+
+            setText('g1Title', dict.g1Title);
+            setText('g1EmailSubject', dict.g1EmailSubject);
+            setHtml('g1EmailGreeting', dict.g1EmailGreeting);
+            setText('g1EmailBody', dict.g1EmailBody);
+            setText('g1EmailActionIntro', dict.g1EmailActionIntro);
+            setText('g1EmailClickPrompt', dict.g1EmailClickPrompt);
+            setText('g1Bullet1', dict.g1B1);
+            setText('g1Bullet2', dict.g1B2);
+
+            setText('g2Title', dict.g2Title);
+            setText('g2Bullet1', dict.g2B1);
+            setText('g2Bullet2', dict.g2B2);
+            setText('g2SearchBoxText', dict.g2SearchBox);
+            setText('g2OpenBoxText', dict.g2OpenBox);
+
+            setText('g3Title', dict.g3Title);
+            setHtml('g3Bullet1', dict.g3B1);
+            setHtml('g3Bullet2', dict.g3B2);
+            setText('g3WarnText', dict.g3Warn);
+
+            setText('g4Title', dict.g4Title);
+            setText('g4IntroText', dict.g4Intro);
+            setHtml('g4ApproveText', dict.g4Approve);
+            setHtml('g4RejectText', dict.g4Reject);
+            setText('g4FooterText', dict.g4Footer);
+
+            setText('searchCardTitle', dict.searchCardTitle);
+            setText('searchFieldLabel', dict.searchFieldLabel);
+            const mgrInput = document.getElementById('managerSearch');
+            if (mgrInput) mgrInput.placeholder = dict.empPlaceholder;
+            setText('dropdownHeaderText', dict.dropdownHeader);
+            setText('managerDeptSub', dict.managerDeptSub);
+            setText('searchBtnText', dict.searchBtn);
+            setText('resultFoundText', dict.resultFound);
+            setText('subDeptLabel', dict.subDeptLabel);
+            setText('subObjPreview', dict.subObjPreview);
+            setText('openFormCardText', dict.openFormCard);
+
+            setText('step3Badge', dict.step3Badge);
+            setText('formStep3Title', dict.formStep3Title);
+            setText('viewOnlyBadge', dict.viewOnlyBadge);
+            setText('viewOnlyNoticeText', dict.viewOnlyNotice);
+            setText('obj1Label', dict.obj1Label);
+            setText('obj1ValueText', dict.obj1Value);
+            setText('obj1GoalsLabel', dict.obj1GoalsLabel);
+            setHtml('obj1GoalsText', dict.obj1Goals);
+            setText('obj1SelfRatingLabel', dict.obj1SelfRatingLabel);
+            setText('obj1SelfCommentLabel', dict.obj1SelfCommentLabel);
+            setText('obj1N1RatingLabel', dict.obj1N1RatingLabel);
+            setText('obj1N1CommentLabel', dict.obj1N1CommentLabel);
+            document.querySelectorAll('.self-eval-tag').forEach(el => { el.textContent = dict.selfEvalTag; });
+            document.querySelectorAll('.n1-eval-tag').forEach(el => { el.textContent = dict.n1EvalTag; });
+            setHtml('obj2to5BannerText', dict.obj2to5Banner);
+
+            setText('compSectionTitle', dict.compSectionTitle);
+            setText('compSectionSub', dict.compSectionSub);
+            setText('autoValidatedBadge', dict.autoValidated);
+
+            setText('step4Badge', dict.step4Badge);
+            setText('formStep4Title', dict.formStep4Title);
+            setText('overallDecisionBadge', dict.overallDecisionBadge);
+            setText('overallSelfLabel', dict.overallSelfLabel);
+            setText('overallN1Label', dict.overallN1Label);
+            setText('approveFieldLabel', dict.approveFieldLabel);
+            setHtml('approveBoxDesc', dict.approveBoxDesc);
+            setText('rejectFieldLabel', dict.rejectFieldLabel);
+            setHtml('rejectBoxDesc', dict.rejectBoxDesc);
+            setText('saveBtnText', dict.saveBtn);
+            setText('backBtnText', dict.backBtn);
+            setText('fwBtnText', dict.fwBtn);
+            setText('modalStepIndicator', dict.modalNoticeFooter);
+            setText('modalCloseBtn', dict.modalCloseBtn);
+            setVoiceSyncStatus(dict.idleStatus);
+
+            setCompetencyRole(currentRoleMode);
+            if (!document.getElementById('larkModal')?.classList.contains('hidden')) {
+                if (lastDecisionMode === 'reject') showRejectModalN2(false);
+                else showApprovalModalN2(false);
+            }
+        }
+
+        function renderCompetencies() {
+            const container = document.getElementById('rCompetenciesContainer');
+            if (!container) return;
+            const dict = t();
+            
+            const limit = currentRoleMode === 'general' ? 4 : 7;
+            let html = '';
+
+            for (let i = 0; i < limit; i++) {
+                const comp = competenciesData[i];
+                const sf = comp.startField;
+
+                html += `
+                    <div class="space-y-3 pt-2 border-t">
+                        <div class="text-xs font-bold text-slate-800">${dict.compPrefix} ${comp.title}</div>
+                        
+                        <div id="comp${comp.id}SelfEvalGroup" class="red-group-box space-y-3">
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">${sf} →</span>
+                                    <span>${dict.compPrefix} ${comp.title} - ${dict.compRatingLabel}</span>
+                                    <span class="hl-self-eval self-eval-tag">${dict.selfEvalTag}</span>
+                                </div>
+                                <div class="lark-readonly-box">
+                                    <span class="inline-block bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded text-[11px]">${comp.selfRating}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">${sf+1} →</span>
+                                    <span>${dict.compPrefix} ${comp.title} - ${dict.compCommentLabel}</span>
+                                    <span class="hl-self-eval self-eval-tag">${dict.selfEvalTag}</span>
+                                </div>
+                                <div class="lark-readonly-box text-slate-700">${comp.selfComment}</div>
+                            </div>
+                        </div>
+
+                        <div id="comp${comp.id}N1EvalGroup" class="red-group-box space-y-3">
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">${sf+2} →</span>
+                                    <span>${dict.compPrefix} ${comp.title} - ${dict.compRatingLabel}</span>
+                                    <span class="hl-n1-eval n1-eval-tag">${dict.n1EvalTag}</span>
+                                </div>
+                                <div class="lark-readonly-box">
+                                    <span class="inline-block bg-purple-100 text-purple-800 font-semibold px-2 py-0.5 rounded text-[11px]">${comp.n1Rating}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lark-field-label">
+                                    <span class="number-prefix">${sf+3} →</span>
+                                    <span>${dict.compPrefix} ${comp.title} - ${dict.compCommentLabel}</span>
+                                    <span class="hl-n1-eval n1-eval-tag">${dict.n1EvalTag}</span>
+                                </div>
+                                <div class="lark-readonly-box text-slate-700">${comp.n1Comment}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function setCompetencyRole(mode) {
+            currentRoleMode = mode;
+            const dict = t();
+            const alertText = document.getElementById('roleAlertText');
+            if (alertText) {
+                alertText.innerHTML = (mode === 'general') ? dict.roleAlertGeneral : dict.roleAlertLeader;
+            }
+            renderCompetencies();
+        }
+
+        function toggleManagerDropdown(show) {
+            const dropdown = document.getElementById('managerDropdown');
+            if (dropdown) dropdown.classList.toggle('hidden', !show);
+        }
+
+        function selectManager(name, dept) {
+            document.getElementById('managerSearch').value = name;
+            document.getElementById('dkCheckIcon').classList.remove('hidden');
+            toggleManagerDropdown(false);
+            setActiveGuide('Step2');
+        }
+
+        function confirmSearchManager() {
+            if (!document.getElementById('managerSearch').value) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+            }
+            document.getElementById('subordinateResultCard').classList.remove('hidden');
+        }
+
+        function unlockFormSubmission(subName) {
+            const formContainer = document.getElementById('formContentContainer');
+            formContainer.classList.remove('locked-section');
+            formContainer.classList.add('unlocked-section');
+            setActiveGuide('Step3');
+        }
+
+        function getStepSequence() {
+            return [
+                'Step1', 'Step2_SearchInput', 'Step2_SelectName', 'Step2_ClickSearch', 'Step2_OpenForm',
+                'Step3_SelfEval', 'Step3_N1Eval', 'Step3_ObjRepeat', 'Step3_RoleAlert', 'Step3_CompSelf', 'Step3_CompN1',
+                'Step4_Approve', 'Step4_Save', 'Approved', 'Reminder'
+            ];
+        }
+
+        const subtitleScripts = {
+            Step1: {
+                badge: { 'en-US': "Step 1 · Click", 'zh-HK': "第一步 · 點擊", 'zh-TW': "第一步 · 點擊" },
+                en: "Step 1: Click the link in the 2026 Annual Performance Review N+2 email.",
+                cantonese: "第一步：點擊 2026 年度績效評估 N+2 電郵入面嘅連結。",
+                mandarin: "第一步：點擊 2026 年度績效評估 N+2 郵件中的連結。"
+            },
+            Step2_SearchInput: {
+                badge: { 'en-US': "Step 2 · Click", 'zh-HK': "第二步 · 點擊", 'zh-TW': "第二步 · 點擊" },
+                en: "Step 2: Click the N+2 field to search for your name.",
+                cantonese: "第二步：點擊 N+2 姓名欄，搜尋你個名。",
+                mandarin: "第二步：點擊 N+2 部門主管姓名欄，搜尋您的名字。"
+            },
+            Step2_SelectName: {
+                badge: { 'en-US': "Step 2 · Click", 'zh-HK': "第二步 · 點擊", 'zh-TW': "第二步 · 點擊" },
+                en: "Click Your Name from the dropdown list",
+                cantonese: "喺下拉選單點擊自己個名。",
+                mandarin: "在下拉選單中點擊您的名字。"
+            },
+            Step2_ClickSearch: {
+                badge: { 'en-US': "Step 2 · Click", 'zh-HK': "第二步 · 點擊", 'zh-TW': "第二步 · 點擊" },
+                en: "Click Search to display the team member evaluation pending your N+2 approval.",
+                cantonese: "點擊 Search 顯示待你 N+2 審批嘅團隊成員評估。",
+                mandarin: "點擊 Search 顯示待您 N+2 審批的團隊成員評估。"
+            },
+            Step2_OpenForm: {
+                badge: { 'en-US': "Step 2 · Click", 'zh-HK': "第二步 · 點擊", 'zh-TW': "第二步 · 點擊" },
+                en: "Click your team member's record card to open the N+2 review form.",
+                cantonese: "點擊你團隊成員嘅名開啟 N+2 審批表。",
+                mandarin: "點擊您團隊成員的名字開啟 N+2 審批表。"
+            },
+            Step3_SelfEval: {
+                badge: { 'en-US': "Step 3 · Review", 'zh-HK': "步驟 3 · 檢視", 'zh-TW': "步驟 3 · 檢視" },
+                en: "Step 3: At the N+2 level, fields are view-only. First review the employee's Self-Evaluation rating and comment.",
+                cantonese: "第三步：喺 N+2 層級所有項目只供檢視。先睇員工嘅自評等級同評語。",
+                mandarin: "第三步：在 N+2 層級所有項目僅供檢視。先檢視員工的自評等級與評語。"
+            },
+            Step3_N1Eval: {
+                badge: { 'en-US': "Step 3 · Review", 'zh-HK': "步驟 3 · 檢視", 'zh-TW': "步驟 3 · 檢視" },
+                en: "Next, review the N+1 line manager's rating and comment, which will be taken as the final item rating.",
+                cantonese: "接著檢視 N+1 直屬主管嘅評分同評語，N+1 評分會作為最終評核。",
+                mandarin: "接著檢視 N+1 直屬主管的評分與評語，N+1 評分將作為最終評核。"
+            },
+            Step3_ObjRepeat: {
+                badge: { 'en-US': "Step 3 · Review", 'zh-HK': "步驟 3 · 檢視", 'zh-TW': "步驟 3 · 檢視" },
+                en: "Business Objectives 2 to 5 follow the exact same Self-Evaluation and N+1 comparison structure.",
+                cantonese: "業務目標 2 至 5 都係採用相同嘅自評同 N+1 對照結構。",
+                mandarin: "業務目標 2 至 5 皆採用相同的自評與 N+1 對照結構。"
+            },
+            Step3_RoleAlert: {
+                badge: { 'en-US': "Step 3 · Check", 'zh-HK': "步驟 3 · 留意", 'zh-TW': "步驟 3 · 留意" },
+                en: "Check the role mode: General Staff displays R1 to R4 competencies, while People Leaders display R1 to R7.",
+                cantonese: "留意職級模式：一般員工顯示 R1 至 R4，團隊主管則顯示 R1 至 R7。",
+                mandarin: "留意職級模式：一般員工顯示 R1 至 R4，團隊主管則顯示 R1 至 R7。"
+            },
+            Step3_CompSelf: {
+                badge: { 'en-US': "Step 3 · Review", 'zh-HK': "步驟 3 · 檢視", 'zh-TW': "步驟 3 · 檢視" },
+                en: "Review the employee's Self-Evaluation rating and comment for each R Competency.",
+                cantonese: "檢視員工喺各項 R 核心勝任力嘅自評等級同評語。",
+                mandarin: "檢視員工在各項 R 核心勝任力的自評等級與評語。"
+            },
+            Step3_CompN1: {
+                badge: { 'en-US': "Step 3 · Review", 'zh-HK': "步驟 3 · 檢視", 'zh-TW': "步驟 3 · 檢視" },
+                en: "Compare with the N+1 line manager's competency rating and comment.",
+                cantonese: "對照 N+1 直屬主管喺核心勝任力嘅評分同評語。",
+                mandarin: "對照 N+1 直屬主管在核心勝任力的評分與評語。"
+            },
+            Step4_Approve: {
+                badge: { 'en-US': "Step 4 · Click", 'zh-HK': "第四步 · 點擊", 'zh-TW': "第四步 · 點擊" },
+                en: "Step 4: To approve the final rating, tick the N+2 Approval box to submit for final approval.",
+                cantonese: "第四步：如同意最終評分，勾選 N+2 Approval 確認方塊，提交作最終批核。",
+                mandarin: "第四步：若同意最終評分，勾選 N+2 Approval 確認框，提交進行最終批核。"
+            },
+            Step4_Save: {
+                badge: { 'en-US': "Step 4 · Click", 'zh-HK': "第四步 · 點擊", 'zh-TW': "第四步 · 點擊" },
+                en: "Click Save to submit your N+2 decision.",
+                cantonese: "點擊 Save 正式發送你嘅 N+2 審批決定。",
+                mandarin: "點擊 Save 正式發送您的 N+2 審批決定。"
+            },
+            Approved: {
+                badge: { 'en-US': "Completed", 'zh-HK': "已完成", 'zh-TW': "已完成" },
+                en: "Approved! A LARK notification confirms the review has been submitted for final approval.",
+                cantonese: "已批准！LARK 通知已確認評估提交作最終批核。",
+                mandarin: "已批准！LARK 通知已確認評估提交進行最終批核。"
+            },
+            Reminder: {
+                badge: { 'en-US': "Reminder", 'zh-HK': "溫馨提示", 'zh-TW': "溫馨提示" },
+                en: "Reminder: To return the rating for revision instead, tick the N+2 Reject box and click Save. The review will be returned to N+1 to resubmit after discussion.",
+                cantonese: "溫馨提示：如需退回修改，請勾選 N+2 Reject 方塊並按 Save，系統會將評估退回畀 N+1，經討論後重新提交。",
+                mandarin: "溫馨提示：若需退回修改，請勾選 N+2 Reject 方塊並按 Save，系統會將評估退回給 N+1，經討論後重新提交。"
+            }
+        };
+
+        function isElementTrulyVisible(el) {
+            if (!el) return false;
+            let curr = el;
+            while (curr && curr !== document.body) {
+                const style = window.getComputedStyle(curr);
+                if (style.display === 'none' || style.visibility === 'hidden') return false;
+                curr = curr.parentElement;
+            }
+            const rect = el.getBoundingClientRect();
+            return rect.width > 2 && rect.height > 2;
+        }
+
+        function positionFloatingRedDot() {
+            const dot = document.getElementById('floatingRedDot');
+            if (!dot || !activeRedDotTargetId) {
+                if (dot) dot.style.display = 'none';
+                return;
+            }
+            const el = document.getElementById(activeRedDotTargetId);
+            if (!isElementTrulyVisible(el)) {
+                dot.style.display = 'none';
+                return;
+            }
+            const rect = el.getBoundingClientRect();
+            const labelEl = document.getElementById('floatingClickLabel');
+            if (labelEl) labelEl.textContent = activeRedDotLabel || "CLICK";
+
+            dot.style.display = 'flex';
+            const leftPos = Math.max(78, rect.left - 10);
+            const topPos = rect.top + rect.height / 2;
+            dot.style.left = `${leftPos}px`;
+            dot.style.top = `${topPos}px`;
+        }
+
+        function setRedDotTarget(elementId, label = "CLICK", shouldScroll = true) {
+            clearRedDotTarget();
+            activeRedDotTargetId = elementId;
+            activeRedDotLabel = label;
+            const el = document.getElementById(elementId);
+            if (el) {
+                el.classList.add('target-ring-highlight');
+                if (shouldScroll) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+            positionFloatingRedDot();
+            setTimeout(positionFloatingRedDot, 280);
+            setTimeout(positionFloatingRedDot, 550);
+        }
+
+        function clearRedDotTarget() {
+            activeRedDotTargetId = null;
+            document.querySelectorAll('.target-ring-highlight').forEach(e => e.classList.remove('target-ring-highlight'));
+            document.querySelectorAll('.click-pressed').forEach(e => e.classList.remove('click-pressed'));
+            const dot = document.getElementById('floatingRedDot');
+            if (dot) dot.style.display = 'none';
+        }
+
+        window.addEventListener('scroll', positionFloatingRedDot, true);
+        window.addEventListener('resize', positionFloatingRedDot);
+
+        function getCuePayload(key) {
+            const data = subtitleScripts[key];
+            if (!data) return { badge: "Step", text: "", lang: 'en-US' };
+            const selectedLang = getSelectedLang();
+            let text = data.en;
+            let lang = 'en-US';
+            if (selectedLang === 'zh-HK') { text = data.cantonese; lang = 'zh-HK'; }
+            else if (selectedLang === 'zh-TW') { text = data.mandarin; lang = 'zh-TW'; }
+            const badge = (data.badge && data.badge[selectedLang]) ? data.badge[selectedLang] : (data.badge['en-US'] || "Step");
+            return { badge, text, lang };
+        }
+
+        function renderSubtitleText(key) {
+            currentSubtitleKey = key;
+            const seq = getStepSequence();
+            const idx = seq.indexOf(key);
+            if (idx !== -1) currentStepIndex = idx;
+
+            const { badge, text } = getCuePayload(key);
+            const badgeEl = document.getElementById('subtitleStepBadge');
+            const mainEl = document.getElementById('subtitleMainText');
+            const counterEl = document.getElementById('stepCounterBadge');
+            const backBtn = document.getElementById('stepBackBtn');
+            const fwBtn = document.getElementById('stepFwBtn');
+
+            if (badgeEl) badgeEl.textContent = badge;
+            if (mainEl) mainEl.textContent = text;
+            if (counterEl) counterEl.textContent = `${currentStepIndex + 1}/${seq.length}`;
+            if (backBtn) backBtn.disabled = (currentStepIndex <= 0);
+            if (fwBtn) fwBtn.disabled = (currentStepIndex >= seq.length - 1);
+
+            return text;
+        }
+
+        function refreshRedDotForCurrentStep() {
+            const dict = t();
+            const key = currentSubtitleKey;
+            if (key === 'Step1') setRedDotTarget('targetLinkInEmail', dict.dotLink, false);
+            else if (key === 'Step2_SearchInput') setRedDotTarget('targetManagerInput', dict.dotField, false);
+            else if (key === 'Step2_SelectName') setRedDotTarget('targetManagerItem', dict.dotSelect, false);
+            else if (key === 'Step2_ClickSearch') setRedDotTarget('targetSearchBtn', dict.dotSearch, false);
+            else if (key === 'Step2_OpenForm') setRedDotTarget('targetOpenFormCard', dict.dotOpen, false);
+            else if (key === 'Step3_SelfEval') setRedDotTarget('obj1SelfEvalGroup', dict.dotReviewSelf, false);
+            else if (key === 'Step3_N1Eval') setRedDotTarget('obj1N1EvalGroup', dict.dotReviewN1, false);
+            else if (key === 'Step3_ObjRepeat') setRedDotTarget('obj2to5Banner', dict.dotObjRepeat, false);
+            else if (key === 'Step3_RoleAlert') setRedDotTarget('roleAlertBanner', dict.dotRoleAlert, false);
+            else if (key === 'Step3_CompSelf') setRedDotTarget('comp1SelfEvalGroup', dict.dotReviewSelf, false);
+            else if (key === 'Step3_CompN1') setRedDotTarget('comp1N1EvalGroup', dict.dotReviewN1, false);
+            else if (key === 'Step4_Approve') setRedDotTarget('targetApproveLabel', dict.dotTickApprove, false);
+            else if (key === 'Step4_Save') setRedDotTarget('targetSaveBtn', dict.dotSave, false);
+            else if (key === 'Reminder') setRedDotTarget('targetRejectLabel', dict.dotRejectReminder, false);
+        }
+
+        function stepSubtitleBack() {
+            if (currentStepIndex > 0) jumpToStepIndex(currentStepIndex - 1);
+        }
+
+        function stepSubtitleForward() {
+            const seq = getStepSequence();
+            if (currentStepIndex < seq.length - 1) jumpToStepIndex(currentStepIndex + 1);
+        }
+
+        function jumpToStepIndex(targetIndex) {
+            autoRunSessionId++;
+            resetPauseBtn();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('soundWaveIndicator')?.classList.add('sound-paused');
+
+            const dict = t();
+            const seq = getStepSequence();
+            const clamped = Math.max(0, Math.min(seq.length - 1, targetIndex));
+            currentStepIndex = clamped;
+            const key = seq[clamped];
+
+            clearAllDots();
+            clearRedDotTarget();
+            closeModal();
+
+            if (clamped === 0) {
+                document.getElementById('managerSearch').value = "";
+                document.getElementById('dkCheckIcon').classList.add('hidden');
+                toggleManagerDropdown(false);
+                document.getElementById('subordinateResultCard').classList.add('hidden');
+                document.getElementById('formContentContainer').classList.add('locked-section');
+                document.getElementById('formContentContainer').classList.remove('unlocked-section');
+                document.getElementById('n2ApprovalCheckbox').checked = false;
+                document.getElementById('n2RejectCheckbox').checked = false;
+                setActiveGuide('Step1', false);
+                setRedDotTarget('targetLinkInEmail', dict.dotLink);
+            } else if (clamped === 1) {
+                document.getElementById('managerSearch').value = "";
+                toggleManagerDropdown(false);
+                document.getElementById('subordinateResultCard').classList.add('hidden');
+                document.getElementById('formContentContainer').classList.add('locked-section');
+                document.getElementById('formContentContainer').classList.remove('unlocked-section');
+                setActiveGuide('Step2', false);
+                setRedDotTarget('targetManagerInput', dict.dotField, true);
+            } else if (clamped === 2) {
+                document.getElementById('managerSearch').value = "";
+                document.getElementById('subordinateResultCard').classList.add('hidden');
+                document.getElementById('formContentContainer').classList.add('locked-section');
+                document.getElementById('formContentContainer').classList.remove('unlocked-section');
+                setActiveGuide('Step2', false);
+                toggleManagerDropdown(true);
+                setRedDotTarget('targetManagerItem', dict.dotSelect, true);
+            } else if (clamped === 3) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                document.getElementById('subordinateResultCard').classList.add('hidden');
+                document.getElementById('formContentContainer').classList.add('locked-section');
+                document.getElementById('formContentContainer').classList.remove('unlocked-section');
+                setActiveGuide('Step2', false);
+                setRedDotTarget('targetSearchBtn', dict.dotSearch, true);
+            } else if (clamped === 4) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                document.getElementById('formContentContainer').classList.add('locked-section');
+                document.getElementById('formContentContainer').classList.remove('unlocked-section');
+                setActiveGuide('Step2', false);
+                setRedDotTarget('targetOpenFormCard', dict.dotOpen, true);
+            } else if (clamped === 5) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                setActiveGuide('Step3', false);
+                document.getElementById('obj1SelfEvalGroup')?.classList.add('highlight-red-box');
+                setRedDotTarget('obj1SelfEvalGroup', dict.dotReviewSelf);
+            } else if (clamped === 6) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                setActiveGuide('Step3', false);
+                document.getElementById('obj1N1EvalGroup')?.classList.add('highlight-red-box');
+                setRedDotTarget('obj1N1EvalGroup', dict.dotReviewN1);
+            } else if (clamped === 7) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                setActiveGuide('Step3', false);
+                document.getElementById('obj2to5Banner')?.classList.add('highlight-red-box');
+                setRedDotTarget('obj2to5Banner', dict.dotObjRepeat);
+            } else if (clamped === 8) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                setActiveGuide('Step3', false);
+                document.getElementById('roleAlertBanner')?.classList.add('highlight-red-box');
+                setRedDotTarget('roleAlertBanner', dict.dotRoleAlert);
+            } else if (clamped === 9) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                setActiveGuide('Step3', false);
+                document.getElementById('comp1SelfEvalGroup')?.classList.add('highlight-red-box');
+                setRedDotTarget('comp1SelfEvalGroup', dict.dotReviewSelf);
+            } else if (clamped === 10) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                setActiveGuide('Step3', false);
+                document.getElementById('comp1N1EvalGroup')?.classList.add('highlight-red-box');
+                setRedDotTarget('comp1N1EvalGroup', dict.dotReviewN1);
+            } else if (clamped === 11) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                document.getElementById('n2ApprovalCheckbox').checked = false;
+                document.getElementById('n2RejectCheckbox').checked = false;
+                setActiveGuide('Step4', false);
+                document.getElementById('sectionStep4')?.classList.add('highlight-red-box');
+                setRedDotTarget('targetApproveLabel', dict.dotTickApprove);
+            } else if (clamped === 12) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                document.getElementById('n2ApprovalCheckbox').checked = true;
+                document.getElementById('n2RejectCheckbox').checked = false;
+                setActiveGuide('Step4', false);
+                document.getElementById('sectionStep4')?.classList.add('highlight-red-box');
+                setRedDotTarget('targetSaveBtn', dict.dotSave);
+            } else if (clamped === 13) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                document.getElementById('n2ApprovalCheckbox').checked = true;
+                document.getElementById('n2RejectCheckbox').checked = false;
+                setActiveGuide('Step4', false);
+                showApprovalModalN2(false);
+            } else if (clamped === 14) {
+                selectManager('Your Name', 'MSC Division / Function Head');
+                confirmSearchManager();
+                unlockFormSubmission("Your Team Member's Name");
+                document.getElementById('n2ApprovalCheckbox').checked = false;
+                document.getElementById('n2RejectCheckbox').checked = false;
+                setActiveGuide('Step4', false);
+                document.getElementById('targetRejectLabel')?.classList.add('highlight-red-box');
+                setRedDotTarget('targetRejectLabel', dict.dotRejectReminder);
+            }
+
+            setVoiceSyncStatus(`Step ${clamped + 1} / ${seq.length} — ${dict.idleStatus}`);
+            speakImmediate(key);
+        }
+
+        function setVoiceSyncStatus(msg) {
+            const el = document.getElementById('voiceSyncStatus');
+            if (el) el.textContent = msg;
+        }
+
+        async function waitWhilePaused(sessionId) {
+            while (isPaused) {
+                if (sessionId !== autoRunSessionId) return false;
+                await new Promise(r => setTimeout(r, 100));
+            }
+            return sessionId === autoRunSessionId;
+        }
+
+        async function waitMs(ms, sessionId) {
+            let elapsed = 0;
+            const tick = 80;
+            while (elapsed < ms) {
+                if (sessionId !== autoRunSessionId) return false;
+                await new Promise(r => setTimeout(r, tick));
+                if (!isPaused) elapsed += tick;
+            }
+            return sessionId === autoRunSessionId;
+        }
+
+        async function triggerVisualClick(el, sessionId, labelText) {
+            if (!el || sessionId !== autoRunSessionId) return false;
+            const rect = el.getBoundingClientRect();
+            const badge = document.createElement('div');
+            badge.className = 'click-badge-flash';
+            badge.textContent = labelText || t().flashClick;
+            badge.style.left = `${rect.left + Math.min(rect.width / 2, 80)}px`;
+            badge.style.top = `${rect.top + 8}px`;
+            document.body.appendChild(badge);
+
+            el.classList.add('click-pressed');
+            await waitMs(220, sessionId);
+            el.classList.remove('click-pressed');
+            await waitMs(380, sessionId);
+            badge.remove();
+            return sessionId === autoRunSessionId;
+        }
+
+        async function speakAndWait(key, sessionId, postDelayMs = 350) {
+            if (sessionId !== autoRunSessionId) return false;
+            if (!(await waitWhilePaused(sessionId))) return false;
+
+            const dict = t();
+            const spokenText = renderSubtitleText(key);
+            const { lang } = getCuePayload(key);
+            const speedMult = getPlaybackRate();
+            const rate = getCalibratedRate(lang, speedMult);
+            const waveEl = document.getElementById('soundWaveIndicator');
+            const estimatedMs = Math.max(3000, (spokenText.length * (lang === 'en-US' ? 110 : 280)) / speedMult);
+
+            if (!voiceEnabled || !('speechSynthesis' in window)) {
+                setVoiceSyncStatus(dict.mutedStatus);
+                return await waitMs(estimatedMs, sessionId);
+            }
+
+            setVoiceSyncStatus(dict.speakingStatus);
+
+            await new Promise((resolve) => {
+                window.speechSynthesis.cancel();
+                let settled = false;
+                const finish = () => {
+                    if (settled) return;
+                    settled = true;
+                    if (waveEl) waveEl.classList.add('sound-paused');
+                    resolve();
+                };
+
+                const utterance = new SpeechSynthesisUtterance(formatSpeechText(spokenText, lang));
+                utterance.lang = lang;
+                utterance.rate = rate;
+                utterance.pitch = 1.0;
+                utterance.volume = 1.0;
+
+                const matchedVoice = pickPreferredVoice(lang);
+                if (matchedVoice) utterance.voice = matchedVoice;
+
+                utterance.onstart = () => {
+                    if (waveEl) waveEl.classList.remove('sound-paused');
+                };
+                utterance.onend = () => finish();
+                utterance.onerror = () => finish();
+
+                const maxWait = estimatedMs + 8000;
+                const startTime = Date.now();
+                const watchdog = setInterval(() => {
+                    if (settled || sessionId !== autoRunSessionId) {
+                        clearInterval(watchdog);
+                        finish();
+                    } else if (!isPaused && (Date.now() - startTime > maxWait)) {
+                        clearInterval(watchdog);
+                        window.speechSynthesis.cancel();
+                        finish();
+                    }
+                }, 150);
+
+                window.speechSynthesis.speak(utterance);
+            });
+
+            if (sessionId !== autoRunSessionId) return false;
+            if (!(await waitWhilePaused(sessionId))) return false;
+
+            setVoiceSyncStatus(dict.voiceDoneStatus);
+            return await waitMs(Math.round(postDelayMs / speedMult), sessionId);
+        }
+
+        function speakImmediate(key) {
+            const spokenText = renderSubtitleText(key);
+            if (!voiceEnabled || !('speechSynthesis' in window)) return;
+            const { lang } = getCuePayload(key);
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(formatSpeechText(spokenText, lang));
+            utterance.lang = lang;
+            utterance.rate = getCalibratedRate(lang, getPlaybackRate());
+            utterance.pitch = 1.0;
+            utterance.volume = 1.0;
+
+            const matchedVoice = pickPreferredVoice(lang);
+            if (matchedVoice) utterance.voice = matchedVoice;
+
+            const waveEl = document.getElementById('soundWaveIndicator');
+            utterance.onstart = () => waveEl?.classList.remove('sound-paused');
+            utterance.onend = () => waveEl?.classList.add('sound-paused');
+            utterance.onerror = () => waveEl?.classList.add('sound-paused');
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function replayCurrentSubtitle() {
+            speakImmediate(currentSubtitleKey);
+        }
+
+        function onVoiceSpeedChange() {
+            if (voiceEnabled) {
+                replayCurrentSubtitle();
+            }
+        }
+
+        function toggleVoiceover() {
+            voiceEnabled = !voiceEnabled;
+            const dict = t();
+            const btn = document.getElementById('voiceToggleBtn');
+            const icon = document.getElementById('voiceIcon');
+            const txt = document.getElementById('voiceStatusText');
+
+            if (voiceEnabled) {
+                btn.classList.replace('text-slate-400', 'text-emerald-400');
+                icon.className = 'fa-solid fa-volume-high';
+                txt.textContent = dict.voiceOn;
+                replayCurrentSubtitle();
+            } else {
+                btn.classList.replace('text-emerald-400', 'text-slate-400');
+                icon.className = 'fa-solid fa-volume-xmark';
+                txt.textContent = dict.voiceMuted;
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                document.getElementById('soundWaveIndicator')?.classList.add('sound-paused');
+            }
+        }
+
+        function onVoiceLangChange() {
+            applyInterfaceLanguage();
+            renderSubtitleText(currentSubtitleKey);
+            refreshRedDotForCurrentStep();
+            if (voiceEnabled) {
+                replayCurrentSubtitle();
+            }
+        }
+
+        function toggleSubtitles() {
+            subtitlesEnabled = !subtitlesEnabled;
+            const dict = t();
+            const bar = document.getElementById('subtitleBar');
+            const btn = document.getElementById('subtitleToggleBtn');
+            const txt = document.getElementById('subtitleStatusText');
+
+            if (subtitlesEnabled) {
+                bar?.classList.remove('subtitle-bar-hidden');
+                btn?.classList.replace('text-slate-400', 'text-sky-400');
+                if (txt) txt.textContent = dict.ccOn;
+            } else {
+                bar?.classList.add('subtitle-bar-hidden');
+                btn?.classList.replace('text-sky-400', 'text-slate-400');
+                if (txt) txt.textContent = dict.ccOff;
+            }
+        }
+
+        function setActiveGuide(stepId, speakNow = true) {
+            const dict = t();
+            document.querySelectorAll('.ppt-guide-card').forEach(card => {
+                card.classList.remove('active-guide');
+            });
+            const targetCard = document.getElementById(`guideCard${stepId}`);
+            if (targetCard) {
+                targetCard.classList.add('active-guide');
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            let subKey = null;
+            if (stepId === 'Step1') subKey = 'Step1';
+            if (stepId === 'Step2') subKey = 'Step2_SearchInput';
+            if (stepId === 'Step3') subKey = 'Step3_SelfEval';
+            if (stepId === 'Step4') subKey = 'Step4_Approve';
+
+            if (stepId === 'Step1') setTimeout(() => setRedDotTarget('targetLinkInEmail', dict.dotLink, false), 150);
+            if (stepId === 'Step2') setRedDotTarget('targetManagerInput', dict.dotField, false);
+            if (stepId === 'Step3') setRedDotTarget('obj1SelfEvalGroup', dict.dotReviewSelf, false);
+            if (stepId === 'Step4') setRedDotTarget('targetSaveBtn', dict.dotSave, false);
+
+            if (subKey) {
+                if (speakNow) speakImmediate(subKey);
+                else renderSubtitleText(subKey);
+            }
+        }
+
+        function onN2ApprovalChange() {
+            if (document.getElementById('n2ApprovalCheckbox').checked) {
+                document.getElementById('n2RejectCheckbox').checked = false;
+                lastDecisionMode = 'approve';
+            }
+            setActiveGuide('Step4');
+        }
+
+        function onN2RejectChange() {
+            if (document.getElementById('n2RejectCheckbox').checked) {
+                document.getElementById('n2ApprovalCheckbox').checked = false;
+                lastDecisionMode = 'reject';
+            }
+            setActiveGuide('Step4');
+        }
+
+        function showApprovalModalN2(speakNow = true) {
+            lastDecisionMode = 'approve';
+            if (speakNow) speakImmediate('Approved');
+            else renderSubtitleText('Approved');
+
+            const modal = document.getElementById('larkModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBodyContent = document.getElementById('modalBodyContent');
+            const modalHeader = document.getElementById('modalHeader');
+
+            modalHeader.className = "bg-slate-900 text-white p-4 flex items-center justify-between";
+            modalTitle.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> N+2 Approval Submitted Successfully!`;
+            modalBodyContent.innerHTML = `
+                <div class="space-y-4">
+                    <div class="p-3 bg-emerald-50 rounded border border-emerald-200">
+                        <div class="text-[11px] text-emerald-900 font-bold mb-0.5">Lark Bot Notification: Approved & Forwarded</div>
+                        <div class="text-[10px] text-emerald-700">Submitted for Final Approval.</div>
+                    </div>
+                    <div class="border rounded-md p-3 bg-white shadow-sm space-y-2 text-[11px]">
+                        <div class="font-bold text-emerald-700 flex items-center justify-between">
+                            <span>🎉 N+2 Approval Confirmed for Your Team Member's Name!</span>
+                            <span class="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Lark Notification</span>
+                        </div>
+                        <p>Hi <span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">@Your Name</span>,</p>
+                        <p class="text-slate-600">Your N+2 approval for team member <strong>Your Team Member's Name</strong> has been successfully recorded and Submitted for Final Approval. ✔️</p>
+                        <p class="font-semibold text-slate-800">Thanks for leading the performance review process! 🌟</p>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            modalBodyContent.scrollTop = 0;
+        }
+
+        function showRejectModalN2(speakNow = true) {
+            lastDecisionMode = 'reject';
+            if (speakNow) speakImmediate('Reminder');
+            else renderSubtitleText('Reminder');
+
+            const modal = document.getElementById('larkModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBodyContent = document.getElementById('modalBodyContent');
+            const modalHeader = document.getElementById('modalHeader');
+
+            modalHeader.className = "bg-amber-900 text-white p-4 flex items-center justify-between";
+            modalTitle.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400"></i> LARK Message: N+2 Reject`;
+            modalBodyContent.innerHTML = `
+                <div class="space-y-4">
+                    <div class="p-3 bg-amber-50 rounded border border-amber-200">
+                        <div class="text-[11px] text-amber-900 font-bold mb-1">Performance Review Returned to N+1:</div>
+                        <div class="text-[10px] text-amber-800">The form has been returned to N+1 (Line Manager) to resubmit the final rating after discussion with Function Head.</div>
+                    </div>
+                    <div class="bg-white border border-amber-300 rounded-md p-4 shadow-sm text-xs space-y-3">
+                        <div class="font-bold text-slate-900 text-sm">Please Revisit the Performance Review of Your Team Member's Name</div>
+                        <p>Hi <span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">@Line Manager (N+1)</span>,</p>
+                        <p class="text-slate-700">Your team member, <strong>@Your Team Member's Name</strong>'s performance review was not approved by <strong>@Your Name (N+2)</strong>.</p>
+                        <p class="text-slate-700 text-[11px]">Discuss with your Function Head (N+2) and the team member and then take action in the system.</p>
+                        <div class="pt-2 border-t space-y-1 text-[11px]">
+                            <p class="font-bold text-slate-800">If Function Head (N+2) agrees to keep the current performance review:</p>
+                            <p class="text-blue-600 underline font-semibold break-all">🔗 Click the link: https://toysrusasia.sg.larksuite.com/share/base/query/shrlgC1kEbjJRbLWQyAyZTEZc</p>
+                            <p class="text-slate-500">Search your name in the list, open the member's form, and click "Submit".</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            modalBodyContent.scrollTop = 0;
+        }
+
+        function handleSaveAndSubmitN2() {
+            const approveChecked = document.getElementById('n2ApprovalCheckbox').checked;
+            const rejectChecked = document.getElementById('n2RejectCheckbox').checked;
+            const appLabel = document.getElementById('targetApproveLabel');
+            const rejLabel = document.getElementById('targetRejectLabel');
+
+            if (!approveChecked && !rejectChecked) {
+                if (appLabel) appLabel.classList.add('highlight-red-box');
+                if (rejLabel) rejLabel.classList.add('highlight-red-box');
+                if (appLabel) {
+                    appLabel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setRedDotTarget('targetApproveLabel', t().dotTickApprove, false);
+                }
+                alert(t().alertUnchecked);
+                return;
+            }
+            if (appLabel) appLabel.classList.remove('highlight-red-box');
+            if (rejLabel) rejLabel.classList.remove('highlight-red-box');
+
+            if (approveChecked) {
+                showApprovalModalN2();
+            } else {
+                showRejectModalN2();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('larkModal').classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        function togglePauseAutoRun() {
+            isPaused = !isPaused;
+            const dict = t();
+            const btn = document.getElementById('pauseResumeBtn');
+            if (isPaused) {
+                if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+                    window.speechSynthesis.pause();
+                }
+                btn.innerHTML = `<i class="fa-solid fa-play text-[10px]"></i> <span id="pauseResumeText">${dict.resume}</span>`;
+                btn.classList.replace('bg-indigo-600', 'bg-rose-600');
+                btn.classList.replace('hover:bg-indigo-500', 'hover:bg-rose-500');
+                setVoiceSyncStatus(dict.pausedStatus);
+            } else {
+                if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+                    window.speechSynthesis.resume();
+                }
+                btn.innerHTML = `<i class="fa-solid fa-pause text-[10px]"></i> <span id="pauseResumeText">${dict.pause}</span>`;
+                btn.classList.replace('bg-rose-600', 'bg-indigo-600');
+                btn.classList.replace('hover:bg-rose-500', 'hover:bg-indigo-500');
+                setVoiceSyncStatus(dict.resumedStatus);
+            }
+        }
+
+        function resetPauseBtn() {
+            isPaused = false;
+            const dict = t();
+            const btn = document.getElementById('pauseResumeBtn');
+            if (btn) {
+                btn.classList.add('hidden');
+                btn.innerHTML = `<i class="fa-solid fa-pause text-[10px]"></i> <span id="pauseResumeText">${dict.pause}</span>`;
+                btn.classList.remove('bg-rose-600', 'hover:bg-rose-500');
+                btn.classList.add('bg-indigo-600', 'hover:bg-indigo-500');
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+        }
+
+        function resetAllForms() {
+            autoRunSessionId++;
+            resetPauseBtn();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('soundWaveIndicator')?.classList.add('sound-paused');
+
+            const dict = t();
+            document.getElementById('managerSearch').value = "";
+            document.getElementById('dkCheckIcon').classList.add('hidden');
+            document.getElementById('n2ApprovalCheckbox').checked = false;
+            document.getElementById('n2RejectCheckbox').checked = false;
+            document.getElementById('subordinateResultCard').classList.add('hidden');
+            document.getElementById('formContentContainer').classList.add('locked-section');
+            document.getElementById('formContentContainer').classList.remove('unlocked-section');
+
+            clearAllDots();
+            clearRedDotTarget();
+            setActiveGuide('Step1', false);
+            setTimeout(() => setRedDotTarget('targetLinkInEmail', dict.dotLink, false), 150);
+            setVoiceSyncStatus(dict.idleStatus);
+            closeModal();
+        }
+
+        function clearAllDots() {
+            document.querySelectorAll('.pulse-dot-guide').forEach(el => el.classList.remove('pulse-dot-guide'));
+            document.querySelectorAll('.highlight-red-box').forEach(el => el.classList.remove('highlight-red-box'));
+        }
+
+        async function startAutoRunN2() {
+            resetAllForms();
+            lastDecisionMode = 'approve';
+            const sessionId = ++autoRunSessionId;
+            const dict = t();
+            document.getElementById('pauseResumeBtn').classList.remove('hidden');
+
+            const linkEl = document.getElementById('targetLinkInEmail');
+            setRedDotTarget('targetLinkInEmail', dict.dotLink);
+            if (!(await speakAndWait('Step1', sessionId, 250))) return;
+            if (!(await triggerVisualClick(linkEl, sessionId, dict.flashLink))) return;
+
+            clearRedDotTarget();
+            setActiveGuide('Step2', false);
+
+            const searchInputEl = document.getElementById('targetManagerInput');
+            setRedDotTarget('targetManagerInput', dict.dotField);
+            if (!(await speakAndWait('Step2_SearchInput', sessionId, 250))) return;
+            if (!(await triggerVisualClick(searchInputEl, sessionId, dict.flashField))) return;
+
+            clearRedDotTarget();
+            toggleManagerDropdown(true);
+
+            const mgrItemEl = document.getElementById('targetManagerItem');
+            setRedDotTarget('targetManagerItem', dict.dotSelect);
+            if (!(await speakAndWait('Step2_SelectName', sessionId, 250))) return;
+            if (!(await triggerVisualClick(mgrItemEl, sessionId, dict.flashSelect))) return;
+
+            clearRedDotTarget();
+            selectManager('Your Name', 'MSC Division / Function Head');
+
+            const searchBtnEl = document.getElementById('targetSearchBtn');
+            setRedDotTarget('targetSearchBtn', dict.dotSearch);
+            if (!(await speakAndWait('Step2_ClickSearch', sessionId, 250))) return;
+            if (!(await triggerVisualClick(searchBtnEl, sessionId, dict.flashSearch))) return;
+
+            clearRedDotTarget();
+            confirmSearchManager();
+
+            const openFormEl = document.getElementById('targetOpenFormCard');
+            setRedDotTarget('targetOpenFormCard', dict.dotOpen);
+            if (!(await speakAndWait('Step2_OpenForm', sessionId, 250))) return;
+            if (!(await triggerVisualClick(openFormEl, sessionId, dict.flashOpen))) return;
+
+            clearRedDotTarget();
+            unlockFormSubmission("Your Team Member's Name");
+            setActiveGuide('Step3', false);
+
+            const selfBox = document.getElementById('obj1SelfEvalGroup');
+            selfBox.classList.add('highlight-red-box');
+            setRedDotTarget('obj1SelfEvalGroup', dict.dotReviewSelf);
+            if (!(await speakAndWait('Step3_SelfEval', sessionId, 300))) return;
+            selfBox.classList.remove('highlight-red-box');
+            clearRedDotTarget();
+
+            const n1Box = document.getElementById('obj1N1EvalGroup');
+            n1Box.classList.add('highlight-red-box');
+            setRedDotTarget('obj1N1EvalGroup', dict.dotReviewN1);
+            if (!(await speakAndWait('Step3_N1Eval', sessionId, 300))) return;
+            n1Box.classList.remove('highlight-red-box');
+            clearRedDotTarget();
+
+            const obj2to5El = document.getElementById('obj2to5Banner');
+            if (obj2to5El) {
+                obj2to5El.classList.add('highlight-red-box');
+                setRedDotTarget('obj2to5Banner', dict.dotObjRepeat);
+                if (!(await speakAndWait('Step3_ObjRepeat', sessionId, 300))) return;
+                obj2to5El.classList.remove('highlight-red-box');
+                clearRedDotTarget();
+            }
+
+            const roleBanner = document.getElementById('roleAlertBanner');
+            if (roleBanner) {
+                roleBanner.classList.add('highlight-red-box');
+                setRedDotTarget('roleAlertBanner', dict.dotRoleAlert);
+                if (!(await speakAndWait('Step3_RoleAlert', sessionId, 300))) return;
+                roleBanner.classList.remove('highlight-red-box');
+                clearRedDotTarget();
+            }
+
+            const comp1SelfBox = document.getElementById('comp1SelfEvalGroup');
+            if (comp1SelfBox) {
+                comp1SelfBox.classList.add('highlight-red-box');
+                setRedDotTarget('comp1SelfEvalGroup', dict.dotReviewSelf);
+                if (!(await speakAndWait('Step3_CompSelf', sessionId, 300))) return;
+                comp1SelfBox.classList.remove('highlight-red-box');
+                clearRedDotTarget();
+            }
+
+            const comp1N1Box = document.getElementById('comp1N1EvalGroup');
+            if (comp1N1Box) {
+                comp1N1Box.classList.add('highlight-red-box');
+                setRedDotTarget('comp1N1EvalGroup', dict.dotReviewN1);
+                if (!(await speakAndWait('Step3_CompN1', sessionId, 300))) return;
+                comp1N1Box.classList.remove('highlight-red-box');
+                clearRedDotTarget();
+            }
+
+            setActiveGuide('Step4', false);
+
+            const step4Section = document.getElementById('sectionStep4');
+            step4Section.classList.add('highlight-red-box');
+
+            const appLabel = document.getElementById('targetApproveLabel');
+            setRedDotTarget('targetApproveLabel', dict.dotTickApprove);
+            if (!(await speakAndWait('Step4_Approve', sessionId, 250))) return;
+            if (!(await triggerVisualClick(appLabel, sessionId, dict.flashApprove))) return;
+
+            document.getElementById('n2ApprovalCheckbox').checked = true;
+            onN2ApprovalChange();
+            clearRedDotTarget();
+
+            const saveBtnEl = document.getElementById('targetSaveBtn');
+            setRedDotTarget('targetSaveBtn', dict.dotSave);
+            if (!(await speakAndWait('Step4_Save', sessionId, 250))) return;
+            if (!(await triggerVisualClick(saveBtnEl, sessionId, dict.flashSave))) return;
+
+            step4Section.classList.remove('highlight-red-box');
+            clearRedDotTarget();
+
+            showApprovalModalN2(false);
+            if (!(await speakAndWait('Approved', sessionId, 450))) return;
+
+            closeModal();
+
+            const rejLabel = document.getElementById('targetRejectLabel');
+            if (rejLabel) {
+                rejLabel.classList.add('highlight-red-box');
+                setRedDotTarget('targetRejectLabel', dict.dotRejectReminder);
+            }
+            if (!(await speakAndWait('Reminder', sessionId, 250))) return;
+            if (rejLabel) rejLabel.classList.remove('highlight-red-box');
+            clearRedDotTarget();
+
+            resetPauseBtn();
+            setVoiceSyncStatus(dict.demoDoneStatus);
+        }
+
+        let hasInitialSpoken = false;
+        document.addEventListener('pointerdown', function unlockFirstAudio(e) {
+            if (hasInitialSpoken) return;
+            hasInitialSpoken = true;
+            const btn = e.target.closest('button, select, a');
+            if (!btn && voiceEnabled && currentStepIndex === 0) {
+                speakImmediate('Step1');
+            }
+        }, { once: true });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            applyInterfaceLanguage();
+            renderSubtitleText('Step1');
+        });
+    </script>
+</body>
+</html>
